@@ -13,14 +13,14 @@
     "llms-txt"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/maeploy289-commits/finnvy-mcp-agent-skills",
+  "homepage": "https://github.com/finnvy-ai/finnvy-mcp-agent-skills",
   "author": {
     "name": "Finnvy",
     "url": "https://apify.com/finnvy"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maeploy289-commits/n8n-nodes-finnvy.git"
+    "url": "git+https://github.com/finnvy-ai/n8n-nodes-finnvy.git"
   },
   "main": "index.js",
   "scripts": {

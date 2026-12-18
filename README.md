@@ -15,5 +15,5 @@ Go to **Settings -> Community Nodes -> Install** and enter:
 
 ## Resources
 
-- **Templates, Clay Recipes & MCP Skills:** https://github.com/maeploy289-commits/finnvy-mcp-agent-skills
+- **Templates, Clay Recipes & MCP Skills:** https://github.com/finnvy-ai/finnvy-mcp-agent-skills
 - **Managed B2B Data Feeds:** https://tally.so/r/Dq1k8R
