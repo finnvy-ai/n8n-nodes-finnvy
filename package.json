@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-finnvy",
-  "version": "0.1.0",
-  "description": "Zero-browser B2B Domain Tech Stack, MX/SPF, RDAP Enricher & Sub-4s Website to RAG Markdown Crawler nodes for n8n (powered by Finnvy on Apify).",
+  "version": "0.2.0",
+  "description": "Zero-browser Pure-HTTP B2B Enrichment, Procurement, Regulatory, E-Commerce & RAG Markdown community node for n8n (10 Public FINNVY Actors on Apify, $2.00-$5.00/1k PPE).",
   "keywords": [
     "n8n-community-node-package",
     "apify",
@@ -13,7 +13,7 @@
     "llms-txt"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/finnvy-ai/finnvy-mcp-agent-skills",
+  "homepage": "https://github.com/finnvy-ai/n8n-nodes-finnvy#readme",
   "author": {
     "name": "Finnvy",
     "url": "https://apify.com/finnvy"
@@ -44,5 +44,8 @@
   },
   "peerDependencies": {
     "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/finnvy-ai/n8n-nodes-finnvy/issues"
   }
 }

@@ -16,7 +16,15 @@ interface FieldSpec {
 
 const ACTOR_SLUGS: Record<string, string> = {
   "enrichDomains": "b2b-domain-techstack-company-enricher",
-  "crawlMarkdown": "website-sitemap-rag-markdown-crawler"
+  "crawlMarkdown": "website-sitemap-rag-markdown-crawler",
+  "monitorNewsSentiment": "google-news-brand-sentiment-monitor",
+  "monitorGovTenders": "global-procurement-tenders-monitor",
+  "monitorShopifyCatalog": "shopify-store-catalog-price-monitor",
+  "fetchRegulatoryFilings": "us-global-regulatory-filings-licenses-api",
+  "scrapeExhibitors": "b2b-exhibitor-registry-scraper",
+  "fetchHiringSignals": "apac-b2b-hiring-techstack-signals",
+  "mineAppStorePain": "appstore-reviews-sentiment-pain-api",
+  "convertInvoiceMarkdown": "invoice-table-markdown-mcp"
 };
 
 const FIELD_SPECS: Record<string, FieldSpec[]> = {
@@ -54,19 +62,14 @@ const FIELD_SPECS: Record<string, FieldSpec[]> = {
       "kind": "requestListSources"
     },
     {
+      "param": "crawlMarkdown__maxPages",
+      "key": "maxPages",
+      "kind": "number"
+    },
+    {
       "param": "crawlMarkdown__discoverViaSitemap",
       "key": "discoverViaSitemap",
       "kind": "boolean"
-    },
-    {
-      "param": "crawlMarkdown__includePathPattern",
-      "key": "includePathPattern",
-      "kind": "string"
-    },
-    {
-      "param": "crawlMarkdown__excludePathPattern",
-      "key": "excludePathPattern",
-      "kind": "string"
     },
     {
       "param": "crawlMarkdown__chunkMaxChars",
@@ -74,9 +77,255 @@ const FIELD_SPECS: Record<string, FieldSpec[]> = {
       "kind": "number"
     },
     {
-      "param": "crawlMarkdown__maxPages",
-      "key": "maxPages",
+      "param": "crawlMarkdown__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "crawlMarkdown__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
+    }
+  ],
+  "monitorNewsSentiment": [
+    {
+      "param": "monitorNewsSentiment__queries",
+      "key": "queries",
+      "kind": "stringArray"
+    },
+    {
+      "param": "monitorNewsSentiment__sources",
+      "key": "sources",
+      "kind": "stringArray"
+    },
+    {
+      "param": "monitorNewsSentiment__timeframe",
+      "key": "timeframe",
+      "kind": "string"
+    },
+    {
+      "param": "monitorNewsSentiment__maxItems",
+      "key": "maxItems",
       "kind": "number"
+    },
+    {
+      "param": "monitorNewsSentiment__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "monitorNewsSentiment__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
+    }
+  ],
+  "monitorGovTenders": [
+    {
+      "param": "monitorGovTenders__sources",
+      "key": "sources",
+      "kind": "stringArray"
+    },
+    {
+      "param": "monitorGovTenders__keyword",
+      "key": "keyword",
+      "kind": "string"
+    },
+    {
+      "param": "monitorGovTenders__daysBack",
+      "key": "daysBack",
+      "kind": "number"
+    },
+    {
+      "param": "monitorGovTenders__maxItems",
+      "key": "maxItems",
+      "kind": "number"
+    },
+    {
+      "param": "monitorGovTenders__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "monitorGovTenders__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
+    }
+  ],
+  "monitorShopifyCatalog": [
+    {
+      "param": "monitorShopifyCatalog__storeUrls",
+      "key": "storeUrls",
+      "kind": "requestListSources"
+    },
+    {
+      "param": "monitorShopifyCatalog__keyword",
+      "key": "keyword",
+      "kind": "string"
+    },
+    {
+      "param": "monitorShopifyCatalog__onlyDiscounted",
+      "key": "onlyDiscounted",
+      "kind": "boolean"
+    },
+    {
+      "param": "monitorShopifyCatalog__maxItems",
+      "key": "maxItems",
+      "kind": "number"
+    },
+    {
+      "param": "monitorShopifyCatalog__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "monitorShopifyCatalog__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
+    }
+  ],
+  "fetchRegulatoryFilings": [
+    {
+      "param": "fetchRegulatoryFilings__sources",
+      "key": "sources",
+      "kind": "stringArray"
+    },
+    {
+      "param": "fetchRegulatoryFilings__keyword",
+      "key": "keyword",
+      "kind": "string"
+    },
+    {
+      "param": "fetchRegulatoryFilings__daysBack",
+      "key": "daysBack",
+      "kind": "number"
+    },
+    {
+      "param": "fetchRegulatoryFilings__maxItems",
+      "key": "maxItems",
+      "kind": "number"
+    },
+    {
+      "param": "fetchRegulatoryFilings__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "fetchRegulatoryFilings__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
+    }
+  ],
+  "scrapeExhibitors": [
+    {
+      "param": "scrapeExhibitors__startUrls",
+      "key": "startUrls",
+      "kind": "requestListSources"
+    },
+    {
+      "param": "scrapeExhibitors__searchQuery",
+      "key": "searchQuery",
+      "kind": "string"
+    },
+    {
+      "param": "scrapeExhibitors__maxItems",
+      "key": "maxItems",
+      "kind": "number"
+    },
+    {
+      "param": "scrapeExhibitors__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "scrapeExhibitors__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
+    }
+  ],
+  "fetchHiringSignals": [
+    {
+      "param": "fetchHiringSignals__sources",
+      "key": "sources",
+      "kind": "stringArray"
+    },
+    {
+      "param": "fetchHiringSignals__keyword",
+      "key": "keyword",
+      "kind": "string"
+    },
+    {
+      "param": "fetchHiringSignals__greenhouseBoards",
+      "key": "greenhouseBoards",
+      "kind": "string"
+    },
+    {
+      "param": "fetchHiringSignals__maxItems",
+      "key": "maxItems",
+      "kind": "number"
+    },
+    {
+      "param": "fetchHiringSignals__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "fetchHiringSignals__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
+    }
+  ],
+  "mineAppStorePain": [
+    {
+      "param": "mineAppStorePain__apps",
+      "key": "apps",
+      "kind": "stringArray"
+    },
+    {
+      "param": "mineAppStorePain__countries",
+      "key": "countries",
+      "kind": "stringArray"
+    },
+    {
+      "param": "mineAppStorePain__maxRatingFilter",
+      "key": "maxRatingFilter",
+      "kind": "number"
+    },
+    {
+      "param": "mineAppStorePain__maxItems",
+      "key": "maxItems",
+      "kind": "number"
+    },
+    {
+      "param": "mineAppStorePain__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "mineAppStorePain__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
+    }
+  ],
+  "convertInvoiceMarkdown": [
+    {
+      "param": "convertInvoiceMarkdown__startUrls",
+      "key": "startUrls",
+      "kind": "requestListSources"
+    },
+    {
+      "param": "convertInvoiceMarkdown__maxItems",
+      "key": "maxItems",
+      "kind": "number"
+    },
+    {
+      "param": "convertInvoiceMarkdown__onlyNewOrChanged",
+      "key": "onlyNewOrChanged",
+      "kind": "boolean"
+    },
+    {
+      "param": "convertInvoiceMarkdown__enableAiEnrichment",
+      "key": "enableAiEnrichment",
+      "kind": "boolean"
     }
   ]
 };
@@ -91,25 +340,71 @@ const NODE_PROPERTIES: INodeProperties[] = [
       {
         "name": "Enrich B2B Domains (Tech Stack, MX/SPF & RDAP)",
         "value": "enrichDomains",
-        "description": "Detect website CMS/JS tech stack, Google/M365 MX & SPF records, and RDAP domain age",
+        "description": "Run finnvy/b2b-domain-techstack-company-enricher ($3.50/1k PPE)",
         "action": "Enrich B2B Domains (Tech Stack, MX/SPF & RDAP)"
       },
       {
-        "name": "Crawl Website to RAG Markdown (Sitemap & llms.txt)",
+        "name": "Crawl Website to RAG Markdown (llms.txt & Sitemap)",
         "value": "crawlMarkdown",
-        "description": "Convert websites, sitemaps, and llms.txt into clean LLM-ready Markdown chunks",
-        "action": "Crawl Website to RAG Markdown (Sitemap & llms.txt)"
+        "description": "Run finnvy/website-sitemap-rag-markdown-crawler ($2.00/1k PPE)",
+        "action": "Crawl Website to RAG Markdown (llms.txt & Sitemap)"
+      },
+      {
+        "name": "Monitor Google News & HN Brand Sentiment",
+        "value": "monitorNewsSentiment",
+        "description": "Run finnvy/google-news-brand-sentiment-monitor ($2.50/1k PPE)",
+        "action": "Monitor Google News & HN Brand Sentiment"
+      },
+      {
+        "name": "Monitor Global Gov Tenders (EU TED, UK FTS, World Bank)",
+        "value": "monitorGovTenders",
+        "description": "Run finnvy/global-procurement-tenders-monitor ($5.00/1k PPE)",
+        "action": "Monitor Global Gov Tenders (EU TED, UK FTS, World Bank)"
+      },
+      {
+        "name": "Monitor Shopify Store Catalog & Price Drops",
+        "value": "monitorShopifyCatalog",
+        "description": "Run finnvy/shopify-store-catalog-price-monitor ($2.50/1k PPE)",
+        "action": "Monitor Shopify Store Catalog & Price Drops"
+      },
+      {
+        "name": "Fetch US/Global Regulatory Filings (SEC, FDA, NPI-2)",
+        "value": "fetchRegulatoryFilings",
+        "description": "Run finnvy/us-global-regulatory-filings-licenses-api ($5.00/1k PPE)",
+        "action": "Fetch US/Global Regulatory Filings (SEC, FDA, NPI-2)"
+      },
+      {
+        "name": "Scrape B2B Trade Show Exhibitors & GLEIF Registry",
+        "value": "scrapeExhibitors",
+        "description": "Run finnvy/b2b-exhibitor-registry-scraper ($5.00/1k PPE)",
+        "action": "Scrape B2B Trade Show Exhibitors & GLEIF Registry"
+      },
+      {
+        "name": "Fetch APAC B2B Hiring & Tech-Stack Signals",
+        "value": "fetchHiringSignals",
+        "description": "Run finnvy/apac-b2b-hiring-techstack-signals ($3.00/1k PPE)",
+        "action": "Fetch APAC B2B Hiring & Tech-Stack Signals"
+      },
+      {
+        "name": "Mine App Store 1-Star Reviews & Churn Pain",
+        "value": "mineAppStorePain",
+        "description": "Run finnvy/appstore-reviews-sentiment-pain-api ($2.00/1k PPE)",
+        "action": "Mine App Store 1-Star Reviews & Churn Pain"
+      },
+      {
+        "name": "Convert PDF/DOCX/XLSX Invoices to JSON & Markdown",
+        "value": "convertInvoiceMarkdown",
+        "description": "Run finnvy/invoice-table-markdown-mcp ($5.00/1k PPE)",
+        "action": "Convert PDF/DOCX/XLSX Invoices to JSON & Markdown"
       }
     ],
     "default": "enrichDomains"
   },
   {
-    "displayName": "Company Domains to Enrich (Comma or Newline Separated)",
+    "displayName": "Domains (Comma/Newline)",
     "name": "enrichDomains__domains",
     "type": "string",
-    "default": "stripe.com, shopify.com, apify.com, n8n.io, hubspot.com",
-    "required": false,
-    "description": "List of corporate domains, URLs, or work emails (e.g., stripe.com, sales@shopify.com) for one-off enrichment or recurring weekly/daily account tech-stack drift schedules. Normalized and deduplicated automatically before billing.",
+    "default": "stripe.com, shopify.com, apify.com",
     "displayOptions": {
       "show": {
         "operation": [
@@ -119,11 +414,10 @@ const NODE_PROPERTIES: INodeProperties[] = [
     }
   },
   {
-    "displayName": "Include Official RDAP Domain Registration Date & Age (Years)",
+    "displayName": "Include RDAP Age",
     "name": "enrichDomains__includeRdapAge",
     "type": "boolean",
     "default": true,
-    "description": "Query official RDAP registries to calculate exact domain registration date and domain age in years.",
     "displayOptions": {
       "show": {
         "operation": [
@@ -133,11 +427,10 @@ const NODE_PROPERTIES: INodeProperties[] = [
     }
   },
   {
-    "displayName": "Maximum Domains (Budget Brake)",
+    "displayName": "Max Items",
     "name": "enrichDomains__maxItems",
     "type": "number",
     "default": 20,
-    "description": "Maximum number of domains to enrich and save in this run (acts as a strict budget brake; keep between 5-20 for fast AI agent context windows).",
     "displayOptions": {
       "show": {
         "operation": [
@@ -147,11 +440,10 @@ const NODE_PROPERTIES: INodeProperties[] = [
     }
   },
   {
-    "displayName": "Delta Mode (Emit Only Tech-Stack or Mail Provider Changes)",
+    "displayName": "Delta Mode (Only New or Changed)",
     "name": "enrichDomains__onlyNewOrChanged",
     "type": "boolean",
     "default": false,
-    "description": "Delta monitoring mode for recurring Apify Schedules (recommended: daily or weekly schedule). Emits only newly detected domains or accounts whose tech stack, mail provider (MX/SPF), or HTTP status changed since the previous run for Clay/n8n/Slack sync. Keep false for full snapshots.",
     "displayOptions": {
       "show": {
         "operation": [
@@ -161,11 +453,10 @@ const NODE_PROPERTIES: INodeProperties[] = [
     }
   },
   {
-    "displayName": "Add-on: Deterministic ICP Fit Qualification Score (+$0.002/domain)",
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
     "name": "enrichDomains__enableAiEnrichment",
     "type": "boolean",
     "default": false,
-    "description": "Deterministic zero-latency rule/NLP ICP qualification scoring (ENTERPRISE_FIT / MID_MARKET_FIT / SMB_FIT) based on mail stack, tech count, domain maturity, and LinkedIn verification (+$0.002 per enriched domain; no external LLM latency or hallucination).",
     "displayOptions": {
       "show": {
         "operation": [
@@ -175,12 +466,10 @@ const NODE_PROPERTIES: INodeProperties[] = [
     }
   },
   {
-    "displayName": "Target Website or Article URLs (Comma or Newline Separated)",
+    "displayName": "Start URLs (Comma/Newline)",
     "name": "crawlMarkdown__startUrls",
     "type": "string",
     "default": "https://apify.com",
-    "required": false,
-    "description": "One or more website homepages, sitemaps, or direct page URLs to crawl into RAG Markdown on a one-off run or recurring hourly, daily, or weekly knowledge-base refresh schedule.",
     "displayOptions": {
       "show": {
         "operation": [
@@ -190,69 +479,10 @@ const NODE_PROPERTIES: INodeProperties[] = [
     }
   },
   {
-    "displayName": "Auto-Discover URLs via llms.txt, robots.txt & sitemap.xml",
-    "name": "crawlMarkdown__discoverViaSitemap",
-    "type": "boolean",
-    "default": true,
-    "description": "When enabled, checks /llms.txt, /robots.txt, and /sitemap.xml for homepage roots to discover high-value pages automatically.",
-    "displayOptions": {
-      "show": {
-        "operation": [
-          "crawlMarkdown"
-        ]
-      }
-    }
-  },
-  {
-    "displayName": "Optional URL Path Include Regex",
-    "name": "crawlMarkdown__includePathPattern",
-    "type": "string",
-    "default": "",
-    "required": false,
-    "description": "Optional regex pattern to keep only matching URLs (e.g., /blog/|/docs/|/pricing) when running recurring daily or weekly RAG documentation sync schedules.",
-    "displayOptions": {
-      "show": {
-        "operation": [
-          "crawlMarkdown"
-        ]
-      }
-    }
-  },
-  {
-    "displayName": "Optional URL Path Exclude Regex",
-    "name": "crawlMarkdown__excludePathPattern",
-    "type": "string",
-    "default": "",
-    "required": false,
-    "description": "Optional regex pattern to skip unwanted URLs (e.g., /tag/|/author/|\\.pdf$).",
-    "displayOptions": {
-      "show": {
-        "operation": [
-          "crawlMarkdown"
-        ]
-      }
-    }
-  },
-  {
-    "displayName": "RAG Chunk Size (Characters)",
-    "name": "crawlMarkdown__chunkMaxChars",
-    "type": "number",
-    "default": 1200,
-    "description": "Target character size per RAG chunk for vector database ingestion (Pinecone, Qdrant, Supabase).",
-    "displayOptions": {
-      "show": {
-        "operation": [
-          "crawlMarkdown"
-        ]
-      }
-    }
-  },
-  {
-    "displayName": "Maximum Pages (Budget Brake)",
+    "displayName": "Max Pages",
     "name": "crawlMarkdown__maxPages",
     "type": "number",
     "default": 10,
-    "description": "Maximum total pages to extract and save in this run (strict Pay-Per-Event budget brake).",
     "displayOptions": {
       "show": {
         "operation": [
@@ -260,6 +490,650 @@ const NODE_PROPERTIES: INodeProperties[] = [
         ]
       }
     }
+  },
+  {
+    "displayName": "Auto-Discover llms.txt & Sitemap",
+    "name": "crawlMarkdown__discoverViaSitemap",
+    "type": "boolean",
+    "default": true,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "crawlMarkdown"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Chunk Max Chars",
+    "name": "crawlMarkdown__chunkMaxChars",
+    "type": "number",
+    "default": 1200,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "crawlMarkdown"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "crawlMarkdown__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "crawlMarkdown"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "crawlMarkdown__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "crawlMarkdown"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Search Queries (Comma/Newline)",
+    "name": "monitorNewsSentiment__queries",
+    "type": "string",
+    "default": "AI agents, NVIDIA",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorNewsSentiment"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Sources (Comma)",
+    "name": "monitorNewsSentiment__sources",
+    "type": "string",
+    "default": "google_news, hacker_news",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorNewsSentiment"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Timeframe",
+    "name": "monitorNewsSentiment__timeframe",
+    "type": "string",
+    "default": "7d",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorNewsSentiment"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Items",
+    "name": "monitorNewsSentiment__maxItems",
+    "type": "number",
+    "default": 20,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorNewsSentiment"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "monitorNewsSentiment__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorNewsSentiment"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "monitorNewsSentiment__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorNewsSentiment"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Sources (Comma)",
+    "name": "monitorGovTenders__sources",
+    "type": "string",
+    "default": "eu_ted, uk_fts, world_bank",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorGovTenders"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Keyword Filter",
+    "name": "monitorGovTenders__keyword",
+    "type": "string",
+    "default": "",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorGovTenders"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Days Back",
+    "name": "monitorGovTenders__daysBack",
+    "type": "number",
+    "default": 14,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorGovTenders"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Items",
+    "name": "monitorGovTenders__maxItems",
+    "type": "number",
+    "default": 15,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorGovTenders"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "monitorGovTenders__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorGovTenders"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "monitorGovTenders__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorGovTenders"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Shopify Store URLs (Comma/Newline)",
+    "name": "monitorShopifyCatalog__storeUrls",
+    "type": "string",
+    "default": "https://www.allbirds.com",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorShopifyCatalog"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Keyword Filter",
+    "name": "monitorShopifyCatalog__keyword",
+    "type": "string",
+    "default": "",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorShopifyCatalog"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Only Discounted",
+    "name": "monitorShopifyCatalog__onlyDiscounted",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorShopifyCatalog"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Items",
+    "name": "monitorShopifyCatalog__maxItems",
+    "type": "number",
+    "default": 20,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorShopifyCatalog"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "monitorShopifyCatalog__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorShopifyCatalog"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "monitorShopifyCatalog__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "monitorShopifyCatalog"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Sources (Comma)",
+    "name": "fetchRegulatoryFilings__sources",
+    "type": "string",
+    "default": "sec_edgar, fda_510k, fda_recalls, us_npi_org",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchRegulatoryFilings"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Keyword",
+    "name": "fetchRegulatoryFilings__keyword",
+    "type": "string",
+    "default": "artificial intelligence",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchRegulatoryFilings"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Days Back",
+    "name": "fetchRegulatoryFilings__daysBack",
+    "type": "number",
+    "default": 30,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchRegulatoryFilings"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Items",
+    "name": "fetchRegulatoryFilings__maxItems",
+    "type": "number",
+    "default": 16,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchRegulatoryFilings"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "fetchRegulatoryFilings__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchRegulatoryFilings"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "fetchRegulatoryFilings__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchRegulatoryFilings"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Registry / Expo URLs (Comma/Newline)",
+    "name": "scrapeExhibitors__startUrls",
+    "type": "string",
+    "default": "https://api.gleif.org/api/v1/lei-records?page[size]=25&filter[entity.legalAddress.country]=US",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "scrapeExhibitors"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Search Query",
+    "name": "scrapeExhibitors__searchQuery",
+    "type": "string",
+    "default": "",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "scrapeExhibitors"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Items",
+    "name": "scrapeExhibitors__maxItems",
+    "type": "number",
+    "default": 10,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "scrapeExhibitors"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "scrapeExhibitors__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "scrapeExhibitors"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "scrapeExhibitors__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "scrapeExhibitors"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Sources (Comma)",
+    "name": "fetchHiringSignals__sources",
+    "type": "string",
+    "default": "greenhouse_ats, himalayas, remotive",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchHiringSignals"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Role / Tech Keyword",
+    "name": "fetchHiringSignals__keyword",
+    "type": "string",
+    "default": "software",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchHiringSignals"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Greenhouse Boards",
+    "name": "fetchHiringSignals__greenhouseBoards",
+    "type": "string",
+    "default": "agoda",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchHiringSignals"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Items",
+    "name": "fetchHiringSignals__maxItems",
+    "type": "number",
+    "default": 16,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchHiringSignals"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "fetchHiringSignals__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchHiringSignals"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "fetchHiringSignals__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "fetchHiringSignals"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "App Names or IDs (Comma/Newline)",
+    "name": "mineAppStorePain__apps",
+    "type": "string",
+    "default": "Notion, Slack",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "mineAppStorePain"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Country Codes (Comma)",
+    "name": "mineAppStorePain__countries",
+    "type": "string",
+    "default": "us, th",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "mineAppStorePain"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Star Rating",
+    "name": "mineAppStorePain__maxRatingFilter",
+    "type": "number",
+    "default": 5,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "mineAppStorePain"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Items",
+    "name": "mineAppStorePain__maxItems",
+    "type": "number",
+    "default": 20,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "mineAppStorePain"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "mineAppStorePain__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "mineAppStorePain"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "mineAppStorePain__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "mineAppStorePain"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Document URLs (Comma/Newline)",
+    "name": "convertInvoiceMarkdown__startUrls",
+    "type": "string",
+    "default": "https://raw.githubusercontent.com/microsoft/markitdown/main/README.md",
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "convertInvoiceMarkdown"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Items",
+    "name": "convertInvoiceMarkdown__maxItems",
+    "type": "number",
+    "default": 10,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "convertInvoiceMarkdown"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Delta Mode (Only New or Changed)",
+    "name": "convertInvoiceMarkdown__onlyNewOrChanged",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "convertInvoiceMarkdown"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "AI Enrichment Add-on (+$0.002/item)",
+    "name": "convertInvoiceMarkdown__enableAiEnrichment",
+    "type": "boolean",
+    "default": false,
+    "displayOptions": {
+      "show": {
+        "operation": [
+          "convertInvoiceMarkdown"
+        ]
+      }
+    }
+  },
+  {
+    "displayName": "Max Total Charge USD (Budget Brake)",
+    "name": "maxTotalChargeUsd",
+    "type": "number",
+    "default": 1.0,
+    "description": "Hard Apify Pay-Per-Event spend cap per execution (set 0 to omit)"
   },
   {
     "displayName": "Additional Input Overrides (JSON)",
@@ -272,15 +1146,15 @@ const NODE_PROPERTIES: INodeProperties[] = [
 
 export class Finnvy implements INodeType {
   description: INodeTypeDescription = {
-    displayName: 'Finnvy B2B & RAG',
+    displayName: 'FINNVY B2B & RAG',
     name: 'finnvy',
     icon: 'file:finnvy.svg',
     group: ['transform'],
     version: 1,
     subtitle: '={{$parameter["operation"]}}',
-    description: 'Zero-browser B2B Domain Tech Stack, MX/SPF, RDAP Enricher & Website to RAG Markdown Crawler',
+    description: 'Zero-browser Pure-HTTP B2B Enrichment, Procurement, Regulatory & RAG Markdown Actors (10 Public FINNVY APIs on Apify)',
     defaults: {
-      name: 'Finnvy B2B & RAG',
+      name: 'FINNVY B2B & RAG',
     },
     inputs: ['main'] as INodeTypeDescription['inputs'],
     outputs: ['main'] as INodeTypeDescription['outputs'],
@@ -337,13 +1211,19 @@ export class Finnvy implements INodeType {
           Object.assign(body, extraRaw);
         }
 
+        const qs: IDataObject = { format: 'json', clean: 'true' };
+        const maxCharge = Number(this.getNodeParameter('maxTotalChargeUsd', i, 1.0) || 0);
+        if (maxCharge > 0) {
+          qs.maxTotalChargeUsd = String(maxCharge);
+        }
+
         const response = await this.helpers.httpRequestWithAuthentication.call(
           this,
           'finnvyApifyApi',
           {
             method: 'POST',
             url: 'https://api.apify.com/v2/acts/finnvy~' + actorSlug + '/run-sync-get-dataset-items',
-            qs: { format: 'json', clean: 'true' },
+            qs,
             body,
             json: true,
             timeout: 300000,
