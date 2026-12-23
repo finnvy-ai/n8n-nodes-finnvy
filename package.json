@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-finnvy",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Zero-browser Pure-HTTP B2B Enrichment, Procurement, Regulatory, E-Commerce & RAG Markdown community node for n8n (10 Public FINNVY Actors on Apify, $2.00-$5.00/1k PPE).",
   "keywords": [
     "n8n-community-node-package",

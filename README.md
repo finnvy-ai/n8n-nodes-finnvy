@@ -1,6 +1,9 @@
-# n8n-nodes-finnvy (v0.2.2)
+# n8n-nodes-finnvy (v0.2.3)
 
 Official zero-browser Pure-HTTP n8n community node for **FINNVY**'s 10 Public B2B, Regulatory, E-Commerce & AI RAG Actors on Apify (`$2.00–$5.00 / 1,000 items` Pay-Per-Event, **0 external runtime dependencies**).
+
+> **Using n8n Cloud?** Install the official verified **`@apify/n8n-nodes-apify`** node instead and select **Run Actor** with any `finnvy/*` Actor ID using your Apify API token.
+> **Using self-hosted n8n?** Install `n8n-nodes-finnvy` below for pre-typed fields, built-in `maxTotalChargeUsd` budget brake, and AI Agent tool support.
 
 ## Installation
 
