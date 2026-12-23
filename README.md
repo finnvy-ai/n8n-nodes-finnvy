@@ -1,4 +1,4 @@
-# n8n-nodes-finnvy (v0.2.0)
+# n8n-nodes-finnvy (v0.2.1)
 
 Official zero-browser Pure-HTTP n8n community node for **FINNVY**'s 10 Public B2B, Regulatory, E-Commerce & AI RAG Actors on Apify (`$2.00–$5.00 / 1,000 items` Pay-Per-Event, **0 external runtime dependencies**).
 

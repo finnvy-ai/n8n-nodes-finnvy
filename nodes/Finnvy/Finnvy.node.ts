@@ -1148,7 +1148,7 @@ export class Finnvy implements INodeType {
   description: INodeTypeDescription = {
     displayName: 'FINNVY B2B & RAG',
     name: 'finnvy',
-    icon: 'file:finnvy.svg',
+    icon: { light: 'file:finnvy.svg', dark: 'file:finnvy.dark.svg' },
     group: ['transform'],
     version: 1,
     subtitle: '={{$parameter["operation"]}}',
@@ -1177,7 +1177,9 @@ export class Finnvy implements INodeType {
         const operation = this.getNodeParameter('operation', i) as string;
         const actorSlug = ACTOR_SLUGS[operation];
         if (!actorSlug) {
-          throw new Error('Unsupported operation: ' + operation);
+          throw new NodeOperationError(this.getNode(), 'Unsupported operation: ' + operation, {
+            itemIndex: i,
+          });
         }
 
         const body: IDataObject = {};

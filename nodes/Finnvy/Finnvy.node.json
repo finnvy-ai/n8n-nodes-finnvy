@@ -1,5 +1,5 @@
 {
-  "node": "n8n-nodes-base.finnvy",
+  "node": "n8n-nodes-finnvy.finnvy",
   "nodeVersion": "1.0",
   "codexVersion": "1.0",
   "categories": [
@@ -8,6 +8,11 @@
     "Data & Storage",
     "AI"
   ],
+  "subcategories": {
+    "AI": [
+      "Tools"
+    ]
+  },
   "alias": [
     "finnvy",
     "apify",

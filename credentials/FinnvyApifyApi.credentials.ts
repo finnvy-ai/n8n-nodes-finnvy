@@ -2,13 +2,18 @@ import type {
   IAuthenticateGeneric,
   ICredentialTestRequest,
   ICredentialType,
+  Icon,
   INodeProperties,
 } from 'n8n-workflow';
 
 export class FinnvyApifyApi implements ICredentialType {
   name = 'finnvyApifyApi';
   displayName = 'Finnvy Apify API';
-  documentationUrl = 'https://apify.com/finnvy';
+  icon: Icon = {
+    light: 'file:../nodes/Finnvy/finnvy.svg',
+    dark: 'file:../nodes/Finnvy/finnvy.dark.svg',
+  };
+  documentationUrl = 'https://github.com/finnvy-ai/n8n-nodes-finnvy#credentials';
   properties: INodeProperties[] = [
     {
       displayName: 'Apify API Token',

@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-finnvy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-browser Pure-HTTP B2B Enrichment, Procurement, Regulatory, E-Commerce & RAG Markdown community node for n8n (10 Public FINNVY Actors on Apify, $2.00-$5.00/1k PPE).",
   "keywords": [
     "n8n-community-node-package",
@@ -16,21 +16,28 @@
   "homepage": "https://github.com/finnvy-ai/n8n-nodes-finnvy#readme",
   "author": {
     "name": "Finnvy",
+    "email": "finnvy@gmail.com",
     "url": "https://apify.com/finnvy"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/finnvy-ai/n8n-nodes-finnvy.git"
   },
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
-    "build": "tsc && python copy_assets.py"
+    "build": "n8n-node build && node -e \"require('node:fs').copyFileSync('nodes/Finnvy/Finnvy.node.json','dist/nodes/Finnvy/Finnvy.node.json')\"",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run lint && npm run build",
+    "release": "n8n-node release"
   },
   "files": [
     "dist"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "strict": true,
     "credentials": [
       "dist/credentials/FinnvyApifyApi.credentials.js"
     ],
@@ -39,6 +46,8 @@
     ]
   },
   "devDependencies": {
+    "@n8n/node-cli": "^1.7.3",
+    "eslint": "^10.17.0",
     "n8n-workflow": "^1.80.0",
     "typescript": "^5.6.3"
   },
