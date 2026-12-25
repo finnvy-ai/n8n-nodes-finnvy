@@ -340,61 +340,61 @@ const NODE_PROPERTIES: INodeProperties[] = [
       {
         "name": "Enrich B2B Domains (Tech Stack, MX/SPF & RDAP)",
         "value": "enrichDomains",
-        "description": "Run finnvy/b2b-domain-techstack-company-enricher ($3.50/1k PPE)",
+        "description": "Run finnvy/b2b-domain-techstack-company-enricher ($2.00/1k PPE)",
         "action": "Enrich B2B Domains (Tech Stack, MX/SPF & RDAP)"
       },
       {
         "name": "Crawl Website to RAG Markdown (llms.txt & Sitemap)",
         "value": "crawlMarkdown",
-        "description": "Run finnvy/website-sitemap-rag-markdown-crawler ($2.00/1k PPE)",
+        "description": "Run finnvy/website-sitemap-rag-markdown-crawler ($0.60/1k PPE)",
         "action": "Crawl Website to RAG Markdown (llms.txt & Sitemap)"
       },
       {
         "name": "Monitor Google News & HN Brand Sentiment",
         "value": "monitorNewsSentiment",
-        "description": "Run finnvy/google-news-brand-sentiment-monitor ($2.50/1k PPE)",
+        "description": "Run finnvy/google-news-brand-sentiment-monitor ($0.85/1k PPE)",
         "action": "Monitor Google News & HN Brand Sentiment"
       },
       {
         "name": "Monitor Global Gov Tenders (EU TED, UK FTS, World Bank)",
         "value": "monitorGovTenders",
-        "description": "Run finnvy/global-procurement-tenders-monitor ($5.00/1k PPE)",
+        "description": "Run finnvy/global-procurement-tenders-monitor ($4.50/1k PPE)",
         "action": "Monitor Global Gov Tenders (EU TED, UK FTS, World Bank)"
       },
       {
         "name": "Monitor Shopify Store Catalog & Price Drops",
         "value": "monitorShopifyCatalog",
-        "description": "Run finnvy/shopify-store-catalog-price-monitor ($2.50/1k PPE)",
+        "description": "Run finnvy/shopify-store-catalog-price-monitor ($1.20/1k PPE)",
         "action": "Monitor Shopify Store Catalog & Price Drops"
       },
       {
         "name": "Fetch US/Global Regulatory Filings (SEC, FDA, NPI-2)",
         "value": "fetchRegulatoryFilings",
-        "description": "Run finnvy/us-global-regulatory-filings-licenses-api ($5.00/1k PPE)",
+        "description": "Run finnvy/us-global-regulatory-filings-licenses-api ($4.00/1k PPE)",
         "action": "Fetch US/Global Regulatory Filings (SEC, FDA, NPI-2)"
       },
       {
         "name": "Scrape B2B Trade Show Exhibitors & GLEIF Registry",
         "value": "scrapeExhibitors",
-        "description": "Run finnvy/b2b-exhibitor-registry-scraper ($5.00/1k PPE)",
+        "description": "Run finnvy/b2b-exhibitor-registry-scraper ($4.00/1k PPE)",
         "action": "Scrape B2B Trade Show Exhibitors & GLEIF Registry"
       },
       {
-        "name": "Fetch APAC B2B Hiring & Tech-Stack Signals",
+        "name": "Fetch Global B2B Hiring & Tech-Stack Signals (Greenhouse, SEEK)",
         "value": "fetchHiringSignals",
-        "description": "Run finnvy/apac-b2b-hiring-techstack-signals ($3.00/1k PPE)",
-        "action": "Fetch APAC B2B Hiring & Tech-Stack Signals"
+        "description": "Run finnvy/apac-b2b-hiring-techstack-signals ($2.25/1k PPE)",
+        "action": "Fetch Global B2B Hiring & Tech-Stack Signals (Greenhouse, SEEK)"
       },
       {
         "name": "Mine App Store 1-Star Reviews & Churn Pain",
         "value": "mineAppStorePain",
-        "description": "Run finnvy/appstore-reviews-sentiment-pain-api ($2.00/1k PPE)",
+        "description": "Run finnvy/appstore-reviews-sentiment-pain-api ($0.70/1k PPE)",
         "action": "Mine App Store 1-Star Reviews & Churn Pain"
       },
       {
         "name": "Convert PDF/DOCX/XLSX Invoices to JSON & Markdown",
         "value": "convertInvoiceMarkdown",
-        "description": "Run finnvy/invoice-table-markdown-mcp ($5.00/1k PPE)",
+        "description": "Run finnvy/invoice-table-markdown-mcp ($2.50/1k PPE)",
         "action": "Convert PDF/DOCX/XLSX Invoices to JSON & Markdown"
       }
     ],
